@@ -1,0 +1,490 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import url("variables.css");
+
+/* RESET GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BODY E BACKGROUND */
+body {
+  background-color: grey;
+  background-image: url("../src/background-mobile.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+  min-height: 100vh;
+}
+
+/* FONT AWESOME */
+a.btn {
+  text-decoration: none;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+.btn-mobile {
+  font-size: 1.5rem;
+}
+
+.btn-default {
+  background-color: #2a5f47;
+  color: #ffffff;
+}
+
+.btn-default:hover {
+  background-color: #2c6e4f;
+}
+
+.btn-outlined {
+  border: 2px solid #2a5f47;
+  color: #2a5f47;
+}
+
+.btn-outlined:hover {
+  background-color: #2a5f47;
+  color: #ffffff;
+}
+
+/* HEADER */
+header {
+  background-color: #eee4db;
+  padding: 12px 4%;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+header .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .navbar .logo {
+  width: 180px;
+}
+
+header .navbar ul {
+  display: none;
+  list-style: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  position: absolute;
+  top: 80px;
+  background-color: #eee4db;
+  left: 0;
+  padding: 1rem;
+}
+
+header .navbar ul.show {
+  display: flex;
+}
+
+header .navbar ul li {
+  text-align: center;
+}
+
+header .navbar ul li a {
+  color: #1e0e05;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+header .navbar ul li a:hover {
+  color: #2a5f47;
+  border-bottom: 1px solid #2a5f47;
+}
+
+header .navbar .btn-default {
+  display: none;
+}
+
+/* MENU RESPONSIVO */
+@media (min-width: 769px) {
+  header .navbar .btn-mobile {
+    display: none;
+  }
+
+  header .navbar ul {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    gap: 1rem;
+    width: auto;
+    padding: 0;
+  }
+
+  header .navbar .btn-default {
+    display: block;
+  }
+}
+
+/* HOME SECTION */
+#home {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  min-height: calc(100vh - 96px);
+  padding: 32px 4%;
+  padding-top: clamp(0px, 5vw, 32px);
+}
+
+.home-image {
+  width: clamp(300px, 50%, 400px);
+}
+
+.home-title {
+  color: #1e0e05;
+  text-align: center;
+  font-size: clamp(3rem, 5vw, 4.3rem);
+  text-transform: uppercase;
+  line-height: 1.2;
+  max-width: 700px;
+}
+
+.home-title span {
+  color: #5e4e45;
+}
+
+.home-description {
+  color: #000000;
+  text-align: center;
+  font-size: 1rem;
+  max-width: 600px;
+}
+
+.home-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* TRENDING SECTION */
+#trending {
+  padding: 64px 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  background: transparent;
+  text-align: center;
+}
+
+#trending .title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e0e05;
+  text-transform: uppercase;
+  position: relative;
+  margin-bottom: 16px;
+}
+
+#trending .title::before {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: #2a5f47;
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 30px;
+}
+
+#trending .trending-cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+#trending .trending-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 280px;
+  transition: transform 0.3s ease;
+}
+
+#trending .trending-card:hover {
+  transform: translateY(0.5rem);
+}
+
+#trending .trending-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  display: block;
+  transition: transform 0.3s;
+}
+
+#trending .trending-card:hover img {
+  transform: scale(1.05);
+}
+
+#trending .trending-rate {
+  background-color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+}
+
+#trending .trending-card .trending-rate i {
+  color: #facc15;
+}
+
+#trending .trending-card-description {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  color: #1e0e05;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+#trending .trending-card-description span {
+  font-size: 1rem;
+  color: #3e2e25;
+  font-weight: 500;
+}
+
+/* ABOUT SECTION */
+#about {
+  padding: 64px 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #9e8f85;
+  background-image: url("../src/Images/Trending/About/bg-about.png");
+  background-repeat: repeat;
+  background-size: cover;
+  min-height: calc(100vh - 96px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+#about .title {
+  color: #1e0e05;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  position: relative;
+  margin-bottom: 32px;
+}
+
+#about .title::before {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: #2a5f47;
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 30px;
+}
+
+#about .about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 900px;
+}
+
+#about .about-image {
+  width: clamp(300px, 60%, 500px);
+}
+
+#about .about-info {
+  padding: 24px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  width: 100%;
+  max-width: 900px;
+}
+
+#about .about-info h3 {
+  color: #1e0e05;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+#about .about-info h3 span {
+  color: #2a5f47;
+}
+
+#about .about-info p {
+  color: #1e0e05;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#about .about-info p span {
+  color: #2a5f47;
+  font-weight: 500;
+}
+
+/* PRODUCTS SECTION */
+#products {
+  padding: 48px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 58px;
+  padding-bottom: 120px; /* espaço final */
+}
+
+.products-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 58px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #5e4e45;
+  background-image: url('../src/Images/Trending/Products/background.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 16px;
+  border-radius: 50px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  width: 300px;
+  position: relative;
+  top: -70px;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.product-content {
+  margin-top: -70px;
+}
+
+.product-content h3 {
+  color: #1e0e05;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.product-content h3 span {
+  color: #eee4db;
+  font-size: 1.2rem;
+}
+
+/* FOOTER */
+footer {
+  background-color: #5e4e45;
+  color: #1e0e05;
+  text-align: center;
+  padding: 12px;
+}
+
+footer p {
+  font-size: 1rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1200px) {
+  #about {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 4%;
+  }
+
+  .about-image {
+    order: 2;
+    flex: 1 1 300px;
+    max-width: 400px;
+    margin: 0 20px;
+  }
+
+  .about-info:first-child {
+    order: 1;
+    flex: 1 1 300px;
+    text-align: left;
+  }
+
+  .about-info:last-child {
+    order: 3;
+    flex: 1 1 300px;
+    text-align: right;
+  }
+}
+
+@media (min-width: 768px) {
+  #products {
+    gap: 8rem;
+  }
+
+  .products-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-image: url('../src/Images/Trending/background-desktop.png');
+    background-position: center top;
+  }
+
+  #trending {
+    gap: 32px;
+  }
+
+  .trending-cards {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .trending-card {
+    width: 100%;
+  }
+}
+
+
